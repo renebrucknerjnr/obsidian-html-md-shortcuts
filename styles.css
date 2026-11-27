@@ -483,3 +483,20 @@ hr.x:hover, hr.X:hover, hr#x:hover, hr#X:hover {
   100.0% {border-color:#FF52A8;}
 }
 
+.huh {
+    --col1: #588;
+    --col2: #FFE;
+    --blockwidth: 5px;
+    
+    background:repeating-linear-gradient(90deg, var(--col1), var(--col1) var(--blockwidth), var(--col2) var(--blockwidth), var(--col2) calc(var(--blockwidth) * 2)),
+               repeating-linear-gradient( 0deg, var(--col1), var(--col1) var(--blockwidth), var(--col2) var(--blockwidth), var(--col2) calc(var(--blockwidth) * 2)),
+               repeating-linear-gradient(37deg, var(--col1), var(--col1) var(--blockwidth), var(--col2) var(--blockwidth), var(--col2) calc(var(--blockwidth) * 2));
+    background-blend-mode: difference, multiply;
+    color:transparent;
+    transition: background 0.15s ease,
+                color 0.15s linear;
+}
+.huh:hover {
+    background:inherit;
+    color:inherit;
+}
