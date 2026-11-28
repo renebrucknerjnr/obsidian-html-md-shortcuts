@@ -868,6 +868,16 @@ export default class htmlMdScPlugin extends Plugin {
 			}
 		});
 
+		this.addCommand({
+			id: 'hide-until-hovered',
+			name: 'Hide Until Hovered',
+			editorCallback: (editor: Editor, view: MarkdownView) => {
+				const selection = editor.getSelection();
+				editor.replaceSelection('<span class="huh">'+selection+'</span>');
+				editor.setCursor(editor.offsetToPos(editor.posToOffset(editor.getCursor())-7));
+			}
+		});
+
 
 		// This adds a settings tab so the user can configure various aspects of the plugin
 		this.addSettingTab(new SampleSettingTab(this.app, this));
