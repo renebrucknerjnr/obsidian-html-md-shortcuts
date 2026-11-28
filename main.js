@@ -852,6 +852,15 @@ var htmlMdScPlugin = class extends import_obsidian.Plugin {
         editor.setCursor(editor.offsetToPos(editor.posToOffset(editor.getCursor()) - 7));
       }
     });
+	this.addCommand({
+      id: "hide-until-hidden",
+      name: "Hide Until Hidden",
+      editorCallback: (editor, view) => {
+        const selection = editor.getSelection();
+        editor.replaceSelection('<span class="huh">' + selection + "</span>");
+        editor.setCursor(editor.offsetToPos(editor.posToOffset(editor.getCursor()) - 7));
+      }
+    });
     this.addCommand({
       id: "font-size",
       name: "Font Size",
